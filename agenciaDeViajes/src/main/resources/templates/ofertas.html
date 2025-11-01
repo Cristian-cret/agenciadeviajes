@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertas - Mis Viajes</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <!-- AOS CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" th:href="@{/css/style-Inicio.css}" />
+    <link rel="stylesheet" th:href="@{/CSS/ofertas.css}">
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS de idioma -->
+    <script src="/js/idioma.js" defer></script>
+</head>
+
+<body>
+    <!-- Navbar azul superior -->
+    <header class="navbar-azul">
+        <div class="navbar-azul-container">
+            <div class="logo">
+                <img src="img/logo-mi-viaje.jpg" alt="Logo" />
+                <span></span>
+            </div>
+            <div class="acciones">
+                <a href="https://api.whatsapp.com/send/?phone=56948830494" class="whatsapp">
+                    <i class="bi bi-whatsapp"></i> WhatsApp
+                </a>
+                <!-- Si el usuario está logueado -->
+                <div th:if="${session.usuario != null}">
+                    <span> Bienvenido, <strong th:text="${session.usuario.nombre}">Usuario</strong></span>
+                    <a href="/logout" class="btn btn-outline-light btn-sm ms-3">Cerrar sesión</a>
+                </div>
+
+                <!-- Si no está logueado -->
+                <div th:if="${session.usuario == null}">
+                    <a href="/login" class="login">
+                        <i class="bi bi-person"></i> Iniciar Sesión
+                    </a>
+                </div>
+                <!--         <a href="/login" class="login">
+                    <i class="bi bi-person"></i> Iniciar Sesión
+                </a> -->
+                <div class="idioma-selector">
+                    <button class="idioma-btn">
+                        <img src="https://flagcdn.com/es.svg" width="24" alt="ES" /> ES
+                        <span class="flecha">&#9662;</span>
+                    </button>
+                    <ul class="idioma-lista">
+                        <li>
+                            <a href="#"><img src="https://flagcdn.com/es.svg" width="24" alt="ES" />
+                                ES</a>
+                        </li>
+                        <li>
+                            <a href="#"><img src="https://flagcdn.com/gb.svg" width="24" alt="EN" />
+                                EN</a>
+                        </li>
+                        <li>
+                            <a href="#"><img src="https://flagcdn.com/fr.svg" width="24" alt="FR" />
+                                FR</a>
+                        </li>
+                        <li>
+                            <a href="#"><img src="https://flagcdn.com/it.svg" width="24" alt="IT" />
+                                IT</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navbar naranja principal -->
+    <nav class="navbar navbar-expand-lg navbar-naranja">
+        <div class="container-fluid">
+            <ul class="navbar-nav mx-auto flex-row gap-3 align-items-center">
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-cente" href="/">
+                        <i class="bi bi-house-door-fill me-1"></i> Inicio
+                    </a>
+                </li>
+                <span class="text-white-50 px-2">|</span>
+                <li class="nav-item">
+                    <a class="nav-link active d-flex align-items-center" href="/ofertas">
+                        <i class="bi bi-airplane me-1"></i> Viajes
+                    </a>
+                </li>
+                <span class="text-white-50 px-2">|</span>
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center" href="/contacto">
+                        <i class="bi bi-calendar2-week me-1"></i> Contacto
+                    </a>
+                </li>
+                <span class="text-white-50 px-2">|</span>
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center" href="#" data-bs-toggle="offcanvas"
+                        data-bs-target="#carritoOffcanvas">
+                        <i class="bi bi-cart3 me-1"></i> Carrito
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Carusel  -->
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="img/Brasil.jpg" class="d-block w-100 hero" alt="Mis Viajes">
+            </div>
+            <div class="carousel-item">
+                <img src="img/Colombia.jpg" class="d-block w-100 hero" alt="Vuelos desde Santiago">
+            </div>
+            <div class="carousel-item">
+                <img src="img/Colombia.jpg" class="d-block w-100 hero" alt="Ofertas">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+        </button>
+    </div>
+
+    <section class="container my-5">
+        <h2 class="text-center mb-5 fw-bold text-primary">
+            ¡Reserva ahora y aprovecha ofertas exclusivas!
+        </h2>
+
+        <div class="row g-4">
+            <!-- Card 1 -->
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100 shadow-sm rounded-3 text-center">
+                    <img src="img/Venezuela.png" class="card-img-top img-fixed" alt="BuenosAires">
+                    <div class="card-body">
+                        <h5 class="fw-bold">Venezuela</h5>
+                        <p class="text-muted mb-1">Precios economicos desde:</p>
+                        <p class="fs-5 text-primary fw-bold">$350.00*</p>
+                        <p class="small text-muted">Conoce los lugares a visitar</p>
+                        <a href="/destino?pais=venezuela" class="btn btn-primary">Reservar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100 shadow-sm rounded-3 text-center">
+                    <img src="img/Lima.jpg" class="card-img-top img-fixed" alt="RioDeJaneiro">
+                    <div class="card-body">
+                        <h5 class="fw-bold">Perú</h5>
+                        <p class="text-muted mb-1">Precios economicos desde:</p>
+                        <p class="fs-5 text-primary fw-bold">$490.000*</p>
+                        <p class="small text-muted">Conoce los lugares a visitar</p>
+                        <a href="/destino?pais=peru" class="btn btn-primary">Reservar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100 shadow-sm rounded-3 text-center">
+                    <img src="img/Brasil.jpg" class="card-img-top img-fixed" alt="Guayaquil">
+                    <div class="card-body">
+                        <h5 class="fw-bold">Brasil</h5>
+                        <p class="text-muted mb-1">Precios economicos desde:</p>
+                        <p class="fs-5 text-primary fw-bold">$175.000*</p>
+                        <p class="small text-muted">Conoce los lugares a visitar</p>
+                        <a href="/destino?pais=brasil" class="btn btn-primary">Reservar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100 shadow-sm rounded-3 text-center">
+                    <img src="img/Colombia.jpg" class="card-img-top img-fixed" alt="ViajeGuazuBrasil">
+                    <div class="card-body">
+                        <h5 class="fw-bold">Colombia</h5>
+                        <p class="text-muted mb-1">Precios economicos desde:</p>
+                        <p class="fs-5 text-primary fw-bold">$155.000*</p>
+                        <p class="small text-muted">Conoce los lugares a visitar</p>
+                        <a href="/destino?pais=colombia" class="btn btn-primary">Reservar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="carritoOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title"><i class="bi bi-cart3"></i> Tu Carrito</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="carrito-items"></div>
+            <hr />
+            <div class="d-flex justify-content-between fw-bold">
+                <span>Total:</span><span id="carrito-total">$0</span>
+            </div>
+            <button class="btn btn-primary w-100 mt-3" id="confirmarCompra">Finalizar compra</button>
+            <button id="vaciarCarrito" class="btn btn-danger w-100 mt-2">Vaciar carrito</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row mb-3">
+                <div class="col-md-4 mb-2 p-3 rounded" style="background: rgba(0, 0, 0, 0.2)">
+                    <h6>Contacto</h6>
+                    <p>Email: info@miagenciadeviajes.com</p>
+                    <p>Tel: +51 999 999 999</p>
+                </div>
+                <div class="col-md-4 mb-2 p-3 rounded" style="background: rgba(0, 0, 0, 0.2)">
+                    <h6>Síguenos</h6>
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-twitter"></i></a>
+                </div>
+                <div class="col-md-4 mb-2 p-3 rounded" style="background: rgba(0, 0, 0, 0.2)">
+                    <h6>Nuestras Sucursales</h6>
+                    <p>Lima - Perú</p>
+                    <p>Ciudad de México - México</p>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255, 255, 255, 0.3)" />
+            <p class="mb-0">
+                © 2025 Mi Agencia de Viajes | Todos los derechos reservados ✈🌎
+            </p>
+        </div>
+    </footer>
+    <script>
+        const usuarioActual = 'Invitado';
+    </script>
+    <script src="/javaScript/Inicia.js" defer></script>
+      <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const logoutLink = document.querySelector('a[href="/logout"]');
+      if (logoutLink) {
+        logoutLink.addEventListener("click", () => {
+          const usuarioActual = window.usuarioActual || "Invitado";
+          localStorage.removeItem(`carrito_${usuarioActual}`);
+          console.log(`Carrito del usuario ${usuarioActual} eliminado al cerrar sesión.`);
+          console.log("Usuario actual:", window.usuarioActual);
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+/* Fondo dinámico */
+body.bg-gradient {
+  background: linear-gradient(120deg, #054488 0%, #e02c28 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+/* Navbar logo */
+.logo-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.brand-text {
+  font-weight: bold;
+  font-size: 1.4rem;
+  color: #fff;
+}
+
+/* Login card */
+.login-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 1.5rem;
+  max-width: 400px;
+  width: 100%;
+  padding: 2rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.login-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+/* Animaciones con Animate.css */
+.btn-primary {
+  background: #fe0707;
+  color: #ffffff;
+  font-weight: bold;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  background: #0d31cf;
+}
+
+.btn-primary::after {
+  content: '✈';
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: right 0.3s;
+}
+
+.btn-primary:hover::after {
+  right: 10px;
+}
+
+
+
+
+/* =======================
+   footer
+======================= */
+
+.footer {
+  position: relative;
+  color: white;
+  text-align: center;
+  padding: 3rem 1rem;
+  background: linear-gradient(120deg, #e00303, #1b11d5, #000000);
+  background-size: 300% 300%;
+  animation: gradientShift 10s ease infinite;
+  overflow: hidden;
+}
+
+@keyframes gradientShift {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.footer i {
+  font-size: 1.5rem;
+  margin: 0 0.5rem;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.footer i:hover {
+  transform: translateY(-5px) rotate(10deg) scale(1.2);
+  color: #ffd700;
+}
+

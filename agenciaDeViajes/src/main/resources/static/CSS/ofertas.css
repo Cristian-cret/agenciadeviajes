@@ -1,0 +1,37 @@
+.card {
+    width: 234px;
+    margin: auto;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+}
+
+.img-fixed {
+    height: 200px;
+    object-fit: 200px;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.ofertas-card {
+  height: 250px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/*carrito*/
+.offcanvas {
+  background: #fff;
+  border-left: 3px solid #f39c12; 
+}
+
+.offcanvas-title {
+  font-weight: bold;
+  color: #f39c12;
+}

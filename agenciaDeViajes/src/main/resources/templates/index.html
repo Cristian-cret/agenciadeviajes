@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Web Dinámica</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+  <!-- AOS CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- CSS personalizado -->
+  <link rel="stylesheet" th:href="@{/css/style-Inicio.css}" />
+
+  <!-- Bootstrap JS  -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JS de idioma -->
+  <script src="js/idioma.js" defer></script>
+</head>
+
+<body>
+  <!-- ======================= NAVBAR SUPERIOR AZUL ======================= -->
+  <header class="navbar-azul">
+    <div class="navbar-azul-container">
+      <div class="logo">
+        <img src="img/logo-mi-viaje.jpg" alt="Logo" />
+        <span></span>
+      </div>
+      <div class="acciones">
+        <a href="https://api.whatsapp.com/send/?phone=56948830494" class="whatsapp">
+          <i class="bi bi-whatsapp"></i> WhatsApp
+        </a>
+
+        <!-- Si el usuario está logueado -->
+        <div th:if="${session.usuario != null}">
+          <span> Bienvenido, <strong th:text="${session.usuario.nombre}">Usuario</strong></span>
+          <a href="/logout" class="btn btn-outline-light btn-sm ms-3">Cerrar sesión</a>
+        </div>
+
+        <!-- Si no está logueado -->
+        <div th:if="${session.usuario == null}">
+          <a href="/login" class="login">
+            <i class="bi bi-person"></i> Iniciar Sesión
+          </a>
+        </div>
+
+        <!--       <a href="/login" class="login">
+          <i class="bi bi-person"></i> Iniciar Sesión
+        </a> -->
+
+        <div class="idioma-selector">
+          <button class="idioma-btn">
+            <img src="https://flagcdn.com/es.svg" width="24" alt="ES" /> ES
+            <span class="flecha">&#9662;</span>
+          </button>
+          <ul class="idioma-lista">
+            <li><a href="#"><img src="https://flagcdn.com/es.svg" width="24" alt="ES" /> ES</a></li>
+            <li><a href="#"><img src="https://flagcdn.com/gb.svg" width="24" alt="EN" /> EN</a></li>
+            <li><a href="#"><img src="https://flagcdn.com/fr.svg" width="24" alt="FR" /> FR</a></li>
+            <li><a href="#"><img src="https://flagcdn.com/it.svg" width="24" alt="IT" /> IT</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================= NAVBAR PRINCIPAL NARANJA ======================= -->
+  <nav class="navbar navbar-expand-lg navbar-naranja">
+    <div class="container-fluid">
+      <ul class="navbar-nav mx-auto flex-row gap-4 align-items-center">
+        <li class="nav-item">
+          <a class="nav-link active d-flex align-items-center" href="/">
+            <i class="bi bi-house-door-fill me-1"></i> Inicio
+          </a>
+        </li>
+        <span class="text-white-50 px-2">|</span>
+        <li class="nav-item">
+          <a class="nav-link d-flex align-items-center" href="/ofertas">
+            <i class="bi bi-airplane me-1"></i> Viajes
+          </a>
+        </li>
+        <span class="text-white-50 px-2">|</span>
+        <li class="nav-item">
+          <a class="nav-link d-flex align-items-center" href="/contacto">
+            <i class="bi bi-calendar2-week me-1"></i> Contacto
+          </a>
+        </li>
+        <span class="text-white-50 px-2">|</span>
+        <li class="nav-item">
+          <a class="nav-link d-flex align-items-center" href="#" data-bs-toggle="offcanvas"
+            data-bs-target="#carritoOffcanvas">
+            <i class="bi bi-cart3 me-1"></i> Carrito
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ======================= HERO CON VIDEO ======================= -->
+  <header class="hero text-center text-white d-flex align-items-center justify-content-center">
+    <video autoplay muted loop playsinline class="hero-video">
+      <source src="vid/paisaje.mp4" type="video/mp4" />
+      Tu navegador no soporta video HTML5.
+    </video>
+    <div class="hero-text">
+      <h1 class="display-3 fw-bold animate__animated animate__fadeInDown">
+        Bienvenido a mi Web
+      </h1>
+      <p class="lead animate__animated animate__fadeInUp"></p>
+      <a href="#cards" class="btn btn-primary btn-lg">Explorar</a>
+    </div>
+  </header>
+
+  <!-- ======================= OFERTAS DESTINOS ======================= -->
+  <br>
+  <h2 style="max-width: 1440px; margin: auto;">Descubre tu próximo viaje</h2>
+  <section class="ofertas" style="max-width: 1440px; margin: auto;">
+    <!-- Card 1 -->
+    <div class="card">
+      <img src="img/Lima.jpg" alt="Lima" />
+      <div class="info">
+        <h3>Lima</h3>
+        <p class="fecha">Solo ida 14/10/25</p>
+        <span class="tag economy">Economy</span>
+        <span class="tag millas">Acumula millas</span>
+        <div class="precio">
+          <p>USD <strong>56.07</strong></p>
+          <p>PEN <strong>196.86</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <img src="img/Brasil.jpg" alt="Brasil" />
+      <div class="info">
+        <h3>Brasil</h3>
+        <p class="fecha">Solo ida 16/10/25</p>
+        <span class="tag economy">Economy</span>
+        <span class="tag millas">Acumula millas</span>
+        <div class="precio">
+          <p>USD <strong>47.81</strong></p>
+          <p>PEN <strong>167.86</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <img src="img/Colombia.jpg" alt="Colombia" />
+      <div class="info">
+        <h3>Colombia</h3>
+        <p class="fecha">Solo ida 06/10/25</p>
+        <span class="tag economy">Economy</span>
+        <span class="tag millas">Acumula millas</span>
+        <div class="precio">
+          <p>USD <strong>45.45</strong></p>
+          <p>PEN <strong>159.57</strong></p>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="card">
+      <img src="img/Colombia.jpg" alt="Colombia" />
+      <div class="info">
+        <h3>Colombia</h3>
+        <p class="fecha">Solo ida 06/10/25</p>
+        <span class="tag economy">Economy</span>
+        <span class="tag millas">Acumula millas</span>
+        <div class="precio">
+          <p>USD <strong>45.45</strong></p>
+          <p>PEN <strong>159.57</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/Colombia.jpg" alt="Colombia" />
+      <div class="info">
+        <h3>Colombia</h3>
+        <p class="fecha">Solo ida 06/10/25</p>
+        <span class="tag economy">Economy</span>
+        <span class="tag millas">Acumula millas</span>
+        <div class="precio">
+          <p>USD <strong>45.45</strong></p>
+          <p>PEN <strong>159.57</strong></p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="carritoOffcanvas">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title"><i class="bi bi-cart3"></i> Tu Carrito</h5>
+      <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="carrito-items"></div>
+      <hr />
+      <div class="d-flex justify-content-between fw-bold">
+        <span>Total:</span><span id="carrito-total">$0</span>
+      </div>
+      <button class="btn btn-primary w-100 mt-3" id="confirmarCompra">Finalizar compra</button>
+      <button id="vaciarCarrito" class="btn btn-danger w-100 mt-2">Vaciar carrito</button>
+    </div>
+  </div>
+
+  <!-- ======================= SECCIÓN AEROLÍNEAS ======================= -->
+  <!-- Aerolíneas -->
+  <section id="aerolineas" class="bg-light py-4">
+    <div class="container">
+      <h3 class="mb-3 text-center">Aerolíneas con las que trabajamos</h3>
+      <div class="row align-items-center justify-content-center g-3">
+        <div class="col-6 col-md-2 text-center">
+          <img class="aerolina-logo img-fluid" src="img/CopaAirlines.jpg" alt="CopaAirlines">
+          <div class="small-muted mt-1">Copa Airlines</div>
+        </div>
+        <div class="col-6 col-md-2 text-center">
+          <img class="aerolina-logo img-fluid" src="img/Avianca.png" alt="Avianca">
+          <div class="small-muted mt-1">Avianca</div>
+        </div>
+        <div class="col-6 col-md-2 text-center">
+          <img class="aerolina-logo img-fluid" src="img/SKI.jpg" alt="SKI">
+          <div class="small-muted mt-1">SKI</div>
+        </div>
+        <div class="col-6 col-md-2 text-center">
+          <img class="aerolina-logo img-fluid" src="img/JS.png" alt="JS">
+          <div class="small-muted mt-1">JS</div>
+        </div>
+        <div class="col-6 col-md-2 text-center">
+          <img class="aerolina-logo img-fluid" src="img/LatamAirline.jpg" alt="LatamAirline">
+          <div class="small-muted mt-1">Latam Airline</div>
+        </div>
+        <div class="col-6 col-md-2 text-center">
+          <img class="aerolina-logo img-fluid" src="img/Arajet.png" alt="Arajet">
+          <div class="small-muted mt-1">Arajet</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row mb-3">
+        <div class="col-md-4 mb-2 p-3 rounded" style="background: rgba(0, 0, 0, 0.2)">
+          <h6>Contacto</h6>
+          <p>Email: info@miagenciadeviajes.com</p>
+          <p>Tel: +51 999 999 999</p>
+        </div>
+        <div class="col-md-4 mb-2 p-3 rounded" style="background: rgba(0, 0, 0, 0.2)">
+          <h6>Síguenos</h6>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-twitter"></i></a>
+        </div>
+        <div class="col-md-4 mb-2 p-3 rounded" style="background: rgba(0, 0, 0, 0.2)">
+          <h6>Nuestras Sucursales</h6>
+          <p>Lima - Perú</p>
+          <p>Ciudad de México - México</p>
+        </div>
+      </div>
+      <hr style="border-color: rgba(255, 255, 255, 0.3)" />
+      <p class="mb-0">© 2025 Mi Agencia de Viajes | Todos los derechos reservados ✈🌎</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>AOS.init();</script>
+  <script>
+    const usuarioActual = 'Invitado';
+  </script>
+  <script src="/javaScript/Inicia.js" defer></script>
+  <script src="/agenciaDeViajes/src/main/resources/static/javaScript/Inicia.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const logoutLink = document.querySelector('a[href="/logout"]');
+      if (logoutLink) {
+        logoutLink.addEventListener("click", () => {
+          const usuarioActual = window.usuarioActual || "Invitado";
+          localStorage.removeItem(`carrito_${usuarioActual}`);
+          console.log(`Carrito del usuario ${usuarioActual} eliminado al cerrar sesión.`);
+          console.log("Usuario actual:", window.usuarioActual);
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>
